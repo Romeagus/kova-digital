@@ -44,8 +44,10 @@ const monthlyLossEl = document.getElementById('monthlyLoss');
 const yearlyLossEl = document.getElementById('yearlyLoss');
 const monthlySavedEl = document.getElementById('monthlySaved');
 
+const isEn = document.documentElement.lang === 'en';
+
 function formatUSD(amount) {
-  return 'USD ' + Math.round(amount).toLocaleString('es-AR');
+  return 'USD ' + Math.round(amount).toLocaleString(isEn ? 'en-US' : 'es-AR');
 }
 
 function updateCalculator() {
@@ -59,13 +61,13 @@ function updateCalculator() {
   const yearlyLoss = monthlyLoss * 12;
   const monthlySaved = monthlyLoss * 0.3;
 
-  ordersValue.textContent = `${orders} pedidos/día`;
+  ordersValue.textContent = isEn ? `${orders} orders/day` : `${orders} pedidos/día`;
   ticketValue.textContent = `USD ${ticket}`;
   commissionValue.textContent = `${Math.round(rate * 100)}%`;
 
   monthlyLossEl.textContent = formatUSD(monthlyLoss);
-  yearlyLossEl.textContent = `${formatUSD(yearlyLoss)} al año`;
-  monthlySavedEl.textContent = `${formatUSD(monthlySaved)} cada mes`;
+  yearlyLossEl.textContent = isEn ? `${formatUSD(yearlyLoss)} per year` : `${formatUSD(yearlyLoss)} al año`;
+  monthlySavedEl.textContent = isEn ? `${formatUSD(monthlySaved)} every month` : `${formatUSD(monthlySaved)} cada mes`;
 }
 
 [ordersInput, ticketInput, commissionInput].forEach((input) => {

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Dental Group — Portal Clínico Multisede + Turnos 24/7 | Demo Kova Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f4f7fa; --surface:#fff; --navy:#0a2239; --teal:#0ea5a4; --teal-d:#0b8382; --ink:#0f1f2e; --muted:#526577; --border:#dce5ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; padding-bottom:96px; }
+    h1,h2,h3 { margin:0; line-height:1.15; letter-spacing:-.02em; }
+    a { color:inherit; text-decoration:none; }
+    .kova-bar { background:#07131f; color:#e6eef6; padding:10px 16px; font-size:.82rem; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; text-align:center; }
+    .kova-bar a { background:#10b981; color:#041c13; font-weight:700; padding:4px 12px; border-radius:999px; font-size:.76rem; }
+    .wrap { width:min(1080px,92%); margin:0 auto; }
+    .hero { background:linear-gradient(135deg,#071b2d 0%,#0d2e4c 58%,#104966 100%); color:#f7fbff; padding:46px 0 58px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:32px; }
+    .logo { font-size:1.35rem; font-weight:800; }
+    .pill { background:rgba(20,184,166,.18); border:1px solid rgba(94,234,212,.35); color:#99f6e4; padding:6px 13px; border-radius:999px; font-size:.8rem; font-weight:700; }
+    .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:32px; align-items:center; }
+    .hero h1 { font-size:clamp(2rem,4.3vw,3.15rem); margin-bottom:14px; }
+    .hero p { color:#cfe0ee; margin:0 0 22px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:11px; font-weight:700; font-size:.92rem; border:none; cursor:pointer; background:#14b8a6; color:#042124; }
+    .panel { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:18px; padding:20px; }
+    .btabs { display:flex; flex-wrap:wrap; gap:7px; margin:10px 0 14px; }
+    .btab { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); color:#dceaf7; padding:7px 12px; border-radius:9px; font-weight:600; font-size:.8rem; cursor:pointer; }
+    .btab.act { background:#14b8a6; color:#042124; border-color:#14b8a6; }
+    .binfo { background:rgba(7,27,45,.65); border-radius:12px; padding:14px; margin-bottom:12px; font-size:.87rem; }
+    .grid { display:grid; grid-template-columns:1.05fr .95fr; gap:28px; margin-top:40px; align-items:start; }
+    .specs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .sc { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; cursor:pointer; }
+    .sc.sel { border-color:var(--teal); box-shadow:0 8px 22px rgba(14,165,164,.14); }
+    .sc h3 { font-size:.96rem; margin:6px 0 4px; }
+    .sc p { margin:0; font-size:.82rem; color:var(--muted); }
+    .book { background:#fff; border:1px solid var(--border); border-radius:18px; padding:24px; }
+    .fg { margin-bottom:12px; }
+    .fg label { display:block; font-size:.74rem; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+    .fg input, .fg select { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-family:inherit; font-size:.9rem; }
+    .slots { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .slot { padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); font-weight:600; cursor:pointer; }
+    .slot.act { background:var(--navy); color:#fff; border-color:var(--navy); }
+    .cbox { display:none; margin-top:12px; padding:13px; border-radius:11px; background:#ecfdf5; border:1px solid #a7f3d0; color:#064e3b; font-size:.85rem; }
+    .cbox.show { display:block; }
+    @media(max-width:880px){ .hero-grid,.grid,.specs{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="kova-bar">
+    <span><strong>Demo Funcional #4 de Kova Digital</strong> · Portal Clínico Multisede con derivación de turnos por sucursal</span>
+    <a href="../../index.html">← Volver a Kova Digital</a>
+  </div>
+  <header class="hero">
+    <div class="wrap">
+      <div class="top">
+        <div class="logo">NOVA DENTAL GROUP</div>
+        <div class="pill">★ 4.9 Pacientes · 3 Sedes Conectadas</div>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Implantes, ortodoncia y estética dental en una sola web oficial multisede.</h1>
+          <p>Reemplazá enlaces genéricos de Linktree por un portal médico que posiciona en Google y deriva cada turno automáticamente a la sucursal elegida.</p>
+          <a href="#turnos" class="btn">Solicitar turno online →</a>
+        </div>
+        <div class="panel">
+          <strong>Elegí tu sede</strong>
+          <div class="btabs" id="btabs"></div>
+          <div class="binfo" id="binfo"></div>
+          <a href="#turnos" class="btn" style="width:100%;" id="hcta">Reservar en esta sede →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid" id="turnos">
+    <div class="specs" id="specs"></div>
+    <div class="book">
+      <h2 style="font-size:1.45rem;margin-bottom:14px;">Solicitar turno</h2>
+      <div class="fg"><label>Sede</label><select id="bSede"></select></div>
+      <div class="fg"><label>Especialidad</label><input id="bSpec" readonly /></div>
+      <div class="fg"><label>Horario preferido</label>
+        <div class="slots"><button type="button" class="slot act">09:30</button><button type="button" class="slot">11:30</button><button type="button" class="slot">15:00</button><button type="button" class="slot">17:00</button><button type="button" class="slot">18:30</button><button type="button" class="slot">19:30</button></div>
+      </div>
+      <div class="fg"><label>Nombre del paciente</label><input id="bName" placeholder="Ej: Carlos Méndez" /></div>
+      <button class="btn" style="width:100%;" id="goBtn">Confirmar turno por WhatsApp →</button>
+      <div class="cbox" id="cbox"></div>
+    </div>
+  </main>
+
+  <script>
+    const WA = '5491157411630';
+    const SEDES = [
+      { id:'centro', n:'Sede Centro', a:'Av. Libertador 1420', h:'Lun a Sáb 09:00–20:00' },
+      { id:'norte', n:'Sede Norte', a:'Av. del Parque 880', h:'Lun a Vie 09:00–19:30' },
+      { id:'sur', n:'Sede Sur', a:'Calle Belgrano 415', h:'Lun a Sáb 09:30–19:30' }
+    ];
+    const SPECS = [
+      { id:1, i:'🦷', n:'Implantes Dentales', d:'Planificación digital y rehabilitación integral.' },
+      { id:2, i:'✨', n:'Estética Dental', d:'Blanqueamiento LED, carillas y diseño de sonrisa.' },
+      { id:3, i:'😁', n:'Ortodoncia Invisible', d:'Alineadores transparentes y ortodoncia clásica.' },
+      { id:4, i:'📷', n:'Diagnóstico 3D', d:'Radiografía panorámica y evaluación en el acto.' }
+    ];
+    let curS = SEDES[0], curP = SPECS[0], slot = '09:30';
+    function renderS() {
+      document.getElementById('btabs').innerHTML = SEDES.map(s=>`<button type="button" class="btab ${s.id===curS.id?'act':''}" onclick="ps('${s.id}')">${s.n}</button>`).join('');
+      document.getElementById('binfo').innerHTML = `<strong>${curS.n}</strong><br>📍 ${curS.a}<br>⏰ ${curS.h}`;
+      document.getElementById('hcta').textContent = `Reservar en ${curS.n} →`;
+      const sel = document.getElementById('bSede');
+      if (!sel.options.length) SEDES.forEach(s=>{ const o=document.createElement('option'); o.value=s.id; o.textContent=`${s.n} — ${s.a}`; sel.appendChild(o); });
+      sel.value = curS.id;
+    }
+    window.ps = id => { curS = SEDES.find(x=>x.id===id); renderS(); };
+    function renderP() {
+      document.getElementById('specs').innerHTML = SPECS.map(p=>`<article class="sc ${p.id===curP.id?'sel':''}" onclick="pp(${p.id})"><div style="font-size:1.3rem">${p.i}</div><h3>${p.n}</h3><p>${p.d}</p></article>`).join('');
+      document.getElementById('bSpec').value = curP.n;
+    }
+    window.pp = id => { curP = SPECS.find(x=>x.id===id); renderP(); };
+    document.getElementById('bSede').addEventListener('change', e => ps(e.target.value));
+    document.querySelectorAll('.slot').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.slot').forEach(k=>k.classList.remove('act')); b.classList.add('act'); slot=b.textContent; }));
+    document.getElementById('goBtn').addEventListener('click',()=>{
+      const nm=document.getElementById('bName').value.trim()||'Paciente';
+      const msg=`Hola Nova Dental (${curS.n})! Soy ${nm}. Solicito turno para ${curP.n} a las ${slot} hs.`;
+      const u=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+      const bx=document.getElementById('cbox');
+      bx.innerHTML=`<strong>¡Turno pre-armado para ${curS.n}!</strong><br><a href="${u}" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;">Confirmar por WhatsApp →</a>`;
+      bx.classList.add('show');
+    });
+    renderS(); renderP();
+  </script>
+</body>
+</html>
