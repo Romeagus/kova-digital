@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEMOM Odontología — Red Odontológica 5 Sedes | Turnos Online 24/7</title>
+  <meta name="description" content="CEMOM Odontología Integral y Estética Dental. 5 sedes: Adrogué, Lomas de Zamora, Verónica, Magdalena y Chascomús. Implantes, ortodoncia, estética dental y radiografías panorámicas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --navy: #0a2239;
+      --navy-soft: #143656;
+      --teal: #0ea5a4;
+      --teal-d: #0b8382;
+      --ink: #0f1f2e;
+      --muted: #526577;
+      --border: #dce5ee;
+      --shadow: 0 16px 40px rgba(10, 34, 57, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 100px;
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.15; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+
+    .kova-bar {
+      background: #07131f;
+      color: #e6eef6;
+      padding: 10px 16px;
+      font-size: 0.81rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      text-align: center;
+    }
+    .kova-bar strong { color: #5eead4; }
+    .kova-bar a {
+      background: #0ea5a4;
+      color: #041d21;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .wrap { width: min(1120px, 92%); margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(14, 165, 164, 0.25), transparent 52%),
+        linear-gradient(135deg, #071b2d 0%, #0d2e4c 58%, #104966 100%);
+      color: #f7fbff;
+      padding: 36px 0 60px;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      color: #041a20;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .brand-txt strong { display: block; font-size: 1.25rem; letter-spacing: 0.02em; }
+    .brand-txt span { font-size: 0.78rem; color: #99d5e8; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; color: #cde1f2; font-weight: 500; }
+    .nav-links a:hover { color: #fff; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      color: #99f6e4;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.25rem); margin-bottom: 14px; }
+    .hero-lead { color: #cfe0ee; font-size: 1.03rem; margin: 0 0 24px; max-width: 560px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-teal { background: #14b8a6; color: #042124; }
+    .btn-teal:hover { background: #0d9488; color: #fff; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.24); }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .stats div strong { display: block; font-size: 1.35rem; color: #5eead4; }
+    .stats div span { font-size: 0.8rem; color: #bdd2e4; }
+
+    /* Branch Quick Card in Hero */
+    .branch-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .branch-panel h3 { font-size: 1.15rem; margin-bottom: 12px; color: #fff; }
+    .branch-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .btab {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #dceaf7;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.81rem;
+      cursor: pointer;
+    }
+    .btab.active { background: #14b8a6; color: #042124; border-color: #14b8a6; }
+
+    .branch-detail {
+      background: rgba(7, 27, 45, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .branch-detail strong { display: block; font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
+    .branch-detail p { margin: 0 0 6px; color: #c7dced; }
+    .branch-detail .tag {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.2);
+      color: #99f6e4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    .section { padding: 56px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--teal-d);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); margin: 0; max-width: 660px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .spec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .scard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .scard:hover, .scard.sel {
+      border-color: var(--teal);
+      box-shadow: 0 10px 24px rgba(14, 165, 164, 0.14);
+    }
+    .scard .ico { font-size: 1.35rem; margin-bottom: 6px; display: block; }
+    .scard h3 { font-size: 0.98rem; margin-bottom: 4px; }
+    .scard p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    /* Booking Box */
+    .booking {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .booking h2 { font-size: 1.5rem; margin-bottom: 4px; }
+    .booking-sub { color: var(--muted); font-size: 0.86rem; margin: 0 0 18px; }
+    .fg { margin-bottom: 13px; }
+    .fg label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .fg input, .fg select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .slot {
+      padding: 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .slot.act { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .cbox {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+      font-size: 0.86rem;
+    }
+    .cbox.show { display: block; }
+
+    /* Sedes Directory */
+    .sedes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .sede-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sede-card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--navy); }
+    .sede-card p { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
+    .sede-link { color: var(--teal-d); font-weight: 700; font-size: 0.82rem; }
+
+    /* AI Chat */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 14px 32px rgba(10, 34, 57, 0.32);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 90;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #14b8a6; }
+    .chat {
+      position: fixed;
+      right: 18px;
+      bottom: 78px;
+      width: min(355px, calc(100vw - 32px));
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 54px rgba(10, 34, 57, 0.25);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 95;
+    }
+    .chat.open { display: flex; }
+    .chead {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chead strong { display: block; font-size: 0.9rem; }
+    .chead span { font-size: 0.73rem; color: #99f6e4; }
+    .cmsgs {
+      padding: 13px;
+      height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #f5f9fc;
+    }
+    .msg { padding: 9px 12px; border-radius: 12px; font-size: 0.84rem; max-width: 88%; }
+    .bot { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+    .usr { background: var(--teal-d); color: #fff; align-self: flex-end; }
+    .qr {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .qr button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.74rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .crow { display: flex; border-top: 1px solid var(--border); }
+    .crow input { flex: 1; border: none; padding: 11px; font-family: inherit; font-size: 0.86rem; outline: none; }
+    .crow button { background: var(--navy); color: #fff; border: none; padding: 0 15px; font-weight: 700; cursor: pointer; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .main-grid, .spec-list, .sedes-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="kova-bar">
+    <span><strong>Prototipo visual gratuito preparado por Kova Digital para CEMOM Odontología</strong> · Web institucional 5 sedes + Turnos + Asistente IA</span>
+    <a href="https://wa.me/5491157411630?text=Hola%20Agust%C3%ADn!%20Vimos%20la%20muestra%20de%20CEMOM%20Odontolog%C3%ADa%20y%20queremos%20coordinar%20una%20charla." target="_blank" rel="noopener noreferrer">Consultar implementación →</a>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="brand-icon">CM</div>
+          <div class="brand-txt">
+            <strong>CEMOM Odontología</strong>
+            <span>Red Odontológica Integral · 5 Sedes</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#especialidades">Especialidades</a>
+          <a href="#turnos">Turnos Online</a>
+          <a href="#sedes">Nuestras 5 Sedes</a>
+        </nav>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="pill">★ 4.8 Valoración de pacientes · Adrogué · Lomas · Verónica · Magdalena · Chascomús</span>
+          <h1>Odontología integral, implantes y estética dental en nuestras 5 sedes.</h1>
+          <p class="hero-lead">
+            Atención cálida, claridad en cada presupuesto y tecnología clínica en un solo lugar. Elegí tu sede más cercana y solicitá tu turno online en menos de un minuto.
+          </p>
+          <div class="hero-cta">
+            <a href="#turnos" class="btn btn-teal">Solicitar turno online →</a>
+            <a href="#sedes" class="btn btn-ghost">Ver las 5 sedes</a>
+          </div>
+          <div class="stats">
+            <div><strong>5 Sedes</strong><span>Pcia. de Buenos Aires</span></div>
+            <div><strong>7 Especialidades</strong><span>Incluye radiografías</span></div>
+            <div><strong>24/7</strong><span>Turnos y asistente virtual</span></div>
+          </div>
+        </div>
+
+        <div class="branch-panel">
+          <h3>Selector rápido de Sede CEMOM</h3>
+          <div class="branch-tabs" id="branchTabs"></div>
+          <div class="branch-detail" id="branchDetail"></div>
+          <a href="#turnos" class="btn btn-teal" style="width:100%;" id="heroBranchCta">Sacar turno en esta sede →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" id="especialidades">
+      <div class="sec-head">
+        <span class="eyebrow">Atención multidisciplinaria</span>
+        <h2>Especialidades y reserva directa por sede</h2>
+        <p>Seleccioná la especialidad que necesitás y completá tu solicitud de turno conectada directo con la sede elegida (o integrable con Crontu).</p>
+      </div>
+
+      <div class="main-grid" id="turnos">
+        <div class="spec-list" id="specList"></div>
+
+        <div class="booking">
+          <h2>Solicitar turno online</h2>
+          <p class="booking-sub">El turno se deriva automáticamente a la sede seleccionada.</p>
+
+          <div class="fg">
+            <label for="bSede">Sede CEMOM</label>
+            <select id="bSede"></select>
+          </div>
+          <div class="fg">
+            <label>Especialidad seleccionada</label>
+            <input id="bSpec" readonly />
+          </div>
+          <div class="fg">
+            <label for="bDate">Día preferido</label>
+            <select id="bDate"></select>
+          </div>
+          <div class="fg">
+            <label>Franja horaria</label>
+            <div class="slots">
+              <button type="button" class="slot act">09:30</button>
+              <button type="button" class="slot">11:00</button>
+              <button type="button" class="slot">14:30</button>
+              <button type="button" class="slot">16:00</button>
+              <button type="button" class="slot">17:30</button>
+              <button type="button" class="slot">19:00</button>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="bName">Nombre y apellido del paciente</label>
+            <input id="bName" placeholder="Ej: Mariana Rodríguez" />
+          </div>
+
+          <button class="btn btn-teal" style="width:100%;" id="confirmBtn">Enviar solicitud de turno por WhatsApp →</button>
+          <div class="cbox" id="cbox"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sedes" style="padding-top:10px;">
+      <div class="sec-head">
+        <span class="eyebrow">Cerca tuyo</span>
+        <h2>Nuestras 5 sedes en un solo portal oficial</h2>
+        <p>Toda la red CEMOM centralizada bajo su propia marca en Google (reemplazando enlaces genéricos de Linktree).</p>
+      </div>
+      <div class="sedes-grid" id="sedesGrid"></div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab"><span class="dot"></span>Asistente IA · CEMOM 24/7</button>
+  <div class="chat" id="chat">
+    <div class="chead">
+      <div><strong>Asistente Virtual CEMOM</strong><span>● En línea 24/7 · 5 Sedes</span></div>
+      <button style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;" id="ccls">×</button>
+    </div>
+    <div class="cmsgs" id="cmsgs">
+      <div class="msg bot">¡Hola! Soy el asistente virtual de CEMOM Odontología. Podés consultarme por nuestras 5 sedes (Adrogué, Lomas, Verónica, Magdalena y Chascomús), especialidades, implantes o turnos.</div>
+    </div>
+    <div class="qr">
+      <button data-q="¿Cuáles son las 5 sedes?">Las 5 sedes</button>
+      <button data-q="¿Hacen implantes y ortodoncia?">Implantes / Ortodoncia</button>
+      <button data-q="¿Hacen radiografías panorámicas?">Radiografías</button>
+      <button data-q="¿Cómo saco turno en Adrogué o Lomas?">Sacar turno</button>
+    </div>
+    <div class="crow">
+      <input id="cin" placeholder="Escribí tu consulta..." />
+      <button id="csnd">Enviar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <strong>CEMOM Odontología</strong> · Adrogué · Lomas de Zamora · Verónica · Magdalena · Chascomús · IG @cemom.odontologia
+    </div>
+  </footer>
+
+  <script>
+    const SEDES = [
+      { id: 'adrogue', name: 'Adrogué', addr: 'Jorge Santiago Bynnon 1800, Adrogué', phone: '+54 11 6363-6064', wa: '5491163636064', tag: 'Zona Sur · Turnos directos' },
+      { id: 'lomas', name: 'Lomas de Zamora', addr: 'Sarmiento 165, Lomas de Zamora', phone: '+54 11 3888-0393', wa: '5491138880393', tag: 'Zona Sur · Turnos directos' },
+      { id: 'veronica', name: 'Verónica', addr: 'Sede Verónica, Pcia. de Buenos Aires', phone: 'Coordinación central CEMOM', wa: '5491163636064', tag: 'Sede Interior · Atención integral' },
+      { id: 'magdalena', name: 'Magdalena', addr: 'Sede Magdalena, Pcia. de Buenos Aires', phone: 'Coordinación central CEMOM', wa: '5491163636064', tag: 'Sede Interior · Atención integral' },
+      { id: 'chascomus', name: 'Chascomús', addr: 'Sede Chascomús, Pcia. de Buenos Aires', phone: 'Coordinación central CEMOM', wa: '5491163636064', tag: 'Sede Interior · Atención integral' }
+    ];
+
+    const SPECS = [
+      { id: 1, icon: '🦷', name: 'Implantes Dentales', desc: 'Evaluación, planificación personalizada y seguimiento integral.' },
+      { id: 2, icon: '✨', name: 'Estética Dental', desc: 'Blanqueamiento, carillas y armonización de sonrisa.' },
+      { id: 3, icon: '😁', name: 'Ortodoncia y Ortopedia', desc: 'Tratamientos para niños, adolescentes y adultos.' },
+      { id: 4, icon: '🛡️', name: 'Prótesis Dentales', desc: 'Prótesis fijas y removibles con presupuestos claros.' },
+      { id: 5, icon: '🩺', name: 'Endodoncia y Cirugías', desc: 'Tratamientos de conducto y cirugías odontológicas.' },
+      { id: 6, icon: '📷', name: 'Radiografías Panorámicas', desc: 'Diagnóstico por imágenes sin salir de la red CEMOM.' }
+    ];
+
+    let curSede = SEDES[0];
+    let curSpec = SPECS[0];
+    let curSlot = '09:30';
+
+    function renderBranches() {
+      document.getElementById('branchTabs').innerHTML = SEDES.map(s => `
+        <button type="button" class="btab ${s.id === curSede.id ? 'active' : ''}" onclick="pickSede('${s.id}')">${s.name}</button>
+      `).join('');
+
+      document.getElementById('branchDetail').innerHTML = `
+        <strong>Sede ${curSede.name}</strong>
+        <p>📍 ${curSede.addr}</p>
+        <p>📞 ${curSede.phone}</p>
+        <span class="tag">${curSede.tag}</span>
+      `;
+      document.getElementById('heroBranchCta').textContent = `Sacar turno en Sede ${curSede.name} →`;
+
+      const sel = document.getElementById('bSede');
+      if (sel.options.length === 0) {
+        SEDES.forEach(s => {
+          const o = document.createElement('option');
+          o.value = s.id;
+          o.textContent = `Sede ${s.name} — ${s.addr}`;
+          sel.appendChild(o);
+        });
+      }
+      sel.value = curSede.id;
+
+      document.getElementById('sedesGrid').innerHTML = SEDES.map(s => `
+        <article class="sede-card">
+          <div>
+            <h3>${s.name}</h3>
+            <p>📍 ${s.addr}<br/>📞 ${s.phone}</p>
+          </div>
+          <a href="#turnos" class="sede-link" onclick="pickSede('${s.id}')">Pedir turno aquí →</a>
+        </article>
+      `).join('');
+    }
+
+    window.pickSede = function(id) {
+      curSede = SEDES.find(s => s.id === id) || SEDES[0];
+      renderBranches();
+    };
+
+    function renderSpecs() {
+      document.getElementById('specList').innerHTML = SPECS.map(sp => `
+        <article class="scard ${sp.id === curSpec.id ? 'sel' : ''}" onclick="pickSpec(${sp.id})">
+          <span class="ico">${sp.icon}</span>
+          <h3>${sp.name}</h3>
+          <p>${sp.desc}</p>
+        </article>
+      `).join('');
+      document.getElementById('bSpec').value = curSpec.name;
+    }
+
+    window.pickSpec = function(id) {
+      curSpec = SPECS.find(s => s.id === id) || SPECS[0];
+      renderSpecs();
+    };
+
+    document.getElementById('bSede').addEventListener('change', (e) => pickSede(e.target.value));
+
+    const dateSel = document.getElementById('bDate');
+    const dias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    for (let i = 1; i <= 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      if (d.getDay() === 0) continue;
+      const o = document.createElement('option');
+      o.textContent = o.value = `${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]}`;
+      dateSel.appendChild(o);
+    }
+
+    document.querySelectorAll('.slot').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.slot').forEach(k => k.classList.remove('act'));
+      b.classList.add('act');
+      curSlot = b.textContent;
+    }));
+
+    document.getElementById('confirmBtn').addEventListener('click', () => {
+      const nm = document.getElementById('bName').value.trim() || 'Paciente';
+      const msg = `Hola CEMOM Odontología (Sede ${curSede.name})! Soy ${nm} y quiero solicitar turno:\n• Sede: ${curSede.name}\n• Especialidad: ${curSpec.name}\n• Día preferido: ${dateSel.value}\n• Horario: ${curSlot} hs`;
+      const url = `https://wa.me/${curSede.wa}?text=${encodeURIComponent(msg)}`;
+      const box = document.getElementById('cbox');
+      box.innerHTML = `<strong>¡Solicitud lista para Sede ${curSede.name}!</strong><br/>${curSpec.name} · ${dateSel.value} (${curSlot} hs).<br/><br/><a href="${url}" target="_blank" rel="noopener noreferrer" style="font-weight:700;text-decoration:underline;color:#064e3b;">Enviar confirmación por WhatsApp a ${curSede.name} →</a>`;
+      box.classList.add('show');
+    });
+
+    const chat = document.getElementById('chat'), cmsgs = document.getElementById('cmsgs'), cin = document.getElementById('cin');
+    document.getElementById('fab').addEventListener('click', () => chat.classList.toggle('open'));
+    document.getElementById('ccls').addEventListener('click', () => chat.classList.remove('open'));
+
+    function reply(t) {
+      const s = t.toLowerCase();
+      if (s.includes('sede') || s.includes('dónde') || s.includes('donde') || s.includes('ubic')) {
+        return 'Contamos con 5 sedes: Adrogué (Jorge Santiago Bynnon 1800), Lomas de Zamora (Sarmiento 165), Verónica, Magdalena y Chascomús.';
+      }
+      if (s.includes('implan') || s.includes('ortod') || s.includes('estet')) {
+        return 'Realizamos implantes dentales, estética dental, ortodoncia y ortopedia, prótesis, endodoncia y cirugías con presupuestos claros. Podés pedir tu evaluación en el selector de turnos.';
+      }
+      if (s.includes('radio') || s.includes('panor')) {
+        return 'Sí, realizamos radiografías panorámicas para diagnóstico integral. Seleccioná la sede y solicitá tu turno desde el formulario.';
+      }
+      return 'Podés elegir tu sede (Adrogué, Lomas, Verónica, Magdalena o Chascomús), la especialidad y el horario arriba para derivar tu solicitud directo por WhatsApp.';
+    }
+
+    function send(t) {
+      if (!t.trim()) return;
+      const u = document.createElement('div'); u.className = 'msg usr'; u.textContent = t; cmsgs.appendChild(u);
+      setTimeout(() => {
+        const b = document.createElement('div'); b.className = 'msg bot'; b.textContent = reply(t);
+        cmsgs.appendChild(b); cmsgs.scrollTop = cmsgs.scrollHeight;
+      }, 280);
+      cmsgs.scrollTop = cmsgs.scrollHeight; cin.value = '';
+    }
+
+    document.getElementById('csnd').addEventListener('click', () => send(cin.value));
+    cin.addEventListener('keydown', e => { if (e.key === 'Enter') send(cin.value); });
+    document.querySelectorAll('.qr button').forEach(b => b.addEventListener('click', () => send(b.dataset.q)));
+
+    renderBranches();
+    renderSpecs();
+  </script>
+</body>
+</html>
